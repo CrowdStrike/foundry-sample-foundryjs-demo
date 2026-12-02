@@ -5,21 +5,17 @@ updates:
       - "/.github"
       - "/functions/GreetingFunction/"
     schedule:
-      interval: weekly
-  - package-ecosystem: npm
-    directory: "/ui/pages/Foundry JS Demo/"
-    open-pull-requests-limit: 10
-    schedule:
-      interval: weekly
-    groups:
-      react:
-        patterns:
-          - "react"
-          - "react-dom"
+      interval: "weekly"
+      day: "monday"
+      time: "14:00"
+      timezone: "UTC"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: "weekly"
+      day: "monday"
+      time: "14:00"
+      timezone: "UTC"
     ignore:
       - dependency-name: "actions/setup-node"
         versions: [">=6.3.0"]
@@ -38,4 +34,7 @@ updates:
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
-      interval: weekly
+      interval: "weekly"
+      day: "monday"
+      time: "14:00"
+      timezone: "UTC"
