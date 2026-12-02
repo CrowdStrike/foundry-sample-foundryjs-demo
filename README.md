@@ -13,6 +13,10 @@ This app is one of several App Templates included in Foundry that you can use to
 
 A comprehensive demonstration of the foundry-js JavaScript library (`@crowdstrike/foundry-js`) showcasing all major features and capabilities through an interactive web application. This demo provides working examples of core API features including FalconApi connection, event handling, workflow execution, collections CRUD operations, LogScale integration, API integrations, cloud functions, navigation utilities, modal management, and comprehensive error handling patterns.
 
+Each feature has its own page in the app, with a working example and the matching API call. The Workflows page runs an on-demand workflow with the parameters you enter:
+
+[![The Foundry-JS SDK demo app, with the Workflows page selected in the sidebar and a form that runs the Simple Greeting Workflow](images/foundryjs-demo-workflows.png)](images/foundryjs-demo-workflows.png)
+
 ## Prerequisites
 
 * The Foundry CLI (instructions below).
