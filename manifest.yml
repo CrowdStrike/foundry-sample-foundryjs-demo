@@ -126,4 +126,6 @@ logscale:
         system_action: false
       include_test_data: false
 lookup_files: []
-docs: {}
+docs:
+  path: app_docs
+  entrypoint: README.md
