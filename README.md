@@ -109,6 +109,24 @@ The **Foundry-JS Demo** is a comprehensive reference implementation showcasing t
 - **LogScale Queries**: Saved searches demonstrating user activity monitoring
 - **Workflows**: Simple greeting workflow template for automation examples
 
+### UI development
+
+The UI page lives in `ui/pages/foundryjs-demo` and uses [pnpm](https://pnpm.io/) and [Vite](https://vitejs.dev/). Foundry serves the production build in `src/dist`, which is committed to this repo, so rebuild it after you change the UI.
+
+```shell
+cd ui/pages/foundryjs-demo
+pnpm install
+pnpm run build      # production build to src/dist
+pnpm run watch      # rebuild src/dist on every change
+pnpm run showcase   # component showcase at http://localhost:8081/showcase.html
+pnpm run lint
+pnpm test
+```
+
+Showcase mode renders the presentational components outside Falcon, with mock data in place of Foundry API responses and dummy handlers, so you can work on the UI without deploying. Use `foundry ui run` to test the page against a real Falcon console.
+
+The app uses React Router's `HashRouter`, so routes look like `#/events` and `#/navigation`, which works inside Foundry's iframe. To sync URLs with the Falcon console, it calls `falcon.navigation.navigateTo()`. The Navigation page in the app shows how.
+
 ### Features Demonstrated
 
 **Core API Features:**
