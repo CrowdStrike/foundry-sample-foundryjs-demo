@@ -63,6 +63,7 @@ test.describe('Foundry-JS Demo - E2E Tests', () => {
 
     await apiIntegrationsTabPage.clickPreset('Get Posts');
     await apiIntegrationsTabPage.executeApiCall();
+    await apiIntegrationsTabPage.verifySuccessResponse();
   });
 
   test('should render Cloud Functions tab', async ({ cloudFunctionsTabPage }) => {
@@ -87,6 +88,18 @@ test.describe('Foundry-JS Demo - E2E Tests', () => {
 
     await logScaleTabPage.clickSubTab('Saved Query');
     await logScaleTabPage.verifySavedQueryTab();
+  });
+
+  test('should write an event to LogScale', async ({ logScaleTabPage }) => {
+    await logScaleTabPage.navigateTo();
+    await logScaleTabPage.clickSubTab('Write Events');
+    await logScaleTabPage.writeEvent();
+  });
+
+  test('should run a dynamic LogScale query', async ({ logScaleTabPage }) => {
+    await logScaleTabPage.navigateTo();
+    await logScaleTabPage.clickSubTab('Dynamic Query');
+    await logScaleTabPage.executeQuery();
   });
 
   test('should populate modal form from presets', async ({ modalsTabPage }) => {

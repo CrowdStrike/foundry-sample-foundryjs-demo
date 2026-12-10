@@ -32,6 +32,16 @@ export class LogScaleTabPage {
     await this.frame.locator('textarea[placeholder*="event_type"]').waitFor({ timeout: 5000 });
   }
 
+  async writeEvent(): Promise<void> {
+    await this.frame.getByRole('button', { name: 'Write Event', exact: true }).click();
+    await this.frame.getByText(/WRITE Result: Event written/).waitFor({ timeout: 30000 });
+  }
+
+  async executeQuery(): Promise<void> {
+    await this.frame.getByRole('button', { name: 'Execute Query', exact: true }).click();
+    await this.frame.getByText(/QUERY Result: Dynamic query executed/).waitFor({ timeout: 60000 });
+  }
+
   async verifySavedQueryTab(): Promise<void> {
     await this.frame.locator('input[placeholder*="saved query ID"]').waitFor({ timeout: 5000 });
   }
