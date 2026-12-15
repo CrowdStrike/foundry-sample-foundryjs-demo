@@ -29,9 +29,7 @@ export class ApiIntegrationsTabPage {
     await button.click();
   }
 
-  async hasResults(): Promise<boolean> {
-    // Check for response display (status code or response data)
-    const count = await this.frame.getByText(/status|response/i).count();
-    return count > 0;
+  async verifySuccessResponse(): Promise<void> {
+    await this.frame.getByText(/API call executed successfully\. Status: 2\d\d/).waitFor({ timeout: 30000 });
   }
 }
